@@ -64,7 +64,11 @@ async def generate_deadline_reminders(session: AsyncSession) -> int:
 
     created = 0
     for user_id, opp in result.all():
-        delta = opp.deadline_at - now
+        deadline = opp.deadline_at
+        if deadline is None:
+            continue
+
+        delta = deadline - now
         event = "deadline_24h" if delta <= timedelta(hours=24) else "deadline_7d"
 
         already = await session.get(
@@ -74,7 +78,7 @@ async def generate_deadline_reminders(session: AsyncSession) -> int:
         if already is not None:
             continue
 
-        when = "in 24 hours" if event == "deadline_24h" else _format_deadline(opp.deadline_at)
+        when = "in 24 hours" if event == "deadline_24h" else _format_deadline(deadline)
         urgency = "soon" if event == "deadline_24h" else "approaching"
         session.add(
             Notification(
