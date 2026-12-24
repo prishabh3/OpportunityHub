@@ -15,8 +15,8 @@ class OpportunityRepository:
 
     @staticmethod
     def _apply_filters(
-        stmt: "Select[tuple[Opportunity]]", f: OpportunityFilters
-    ) -> "Select[tuple[Opportunity]]":
+        stmt: "Select[Opportunity]", f: OpportunityFilters
+    ) -> "Select[Opportunity]":
         if f.type:
             stmt = stmt.where(Opportunity.type == f.type)
         elif f.types:

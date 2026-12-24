@@ -10,7 +10,7 @@ dependencies = [
   # >=2.14.2: GHSA-4xgf-cpjx-pc3j (secrets_dir symlink traversal). Not reachable
   # here — we load config from env/.env, not secrets_dir — but the floor is free.
   "pydantic-settings>=2.14.2",
-  "sqlalchemy[asyncio]>=2.0",
+  "sqlalchemy[asyncio]>=2.1",
   "asyncpg>=0.30",
   "alembic>=1.13",
   "redis>=5.1",
