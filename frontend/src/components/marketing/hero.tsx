@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { authEnabled } from "@/lib/env";
 
 export function Hero({ isAuthenticated }: { isAuthenticated: boolean }) {
   return (
@@ -31,12 +32,14 @@ export function Hero({ isAuthenticated }: { isAuthenticated: boolean }) {
 
         <p className="mt-6 max-w-xl text-balance text-base text-muted-foreground sm:text-lg">
           OpportunityHub continuously aggregates hackathons, internships, jobs, research
-          programs, and competitions from Google, Microsoft, Devpost, MLH, and dozens more —
-          then matches them to your profile and notifies you before deadlines slip by.
+          programs, and competitions from Google, Microsoft, Devpost, MLH, and dozens more
+          {authEnabled
+            ? " — then matches them to your profile and notifies you before deadlines slip by."
+            : "."}
         </p>
 
         <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
-          {isAuthenticated ? (
+          {!authEnabled ? null : isAuthenticated ? (
             <Button size="lg" nativeButton={false} render={<Link href="/dashboard" />}>
               Go to dashboard <ArrowRight className="ml-1 size-4" />
             </Button>

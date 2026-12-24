@@ -1,4 +1,4 @@
-import { env } from "@/lib/env";
+import { authEnabled, env } from "@/lib/env";
 import { createClient } from "@/lib/supabase/client";
 
 export class ApiError extends Error {
@@ -36,7 +36,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   const requestHeaders = new Headers(headers);
   requestHeaders.set("Content-Type", "application/json");
 
-  if (typeof window !== "undefined") {
+  if (authEnabled && typeof window !== "undefined") {
     const supabase = createClient();
     const { data } = await supabase.auth.getSession();
     if (data.session?.access_token) {

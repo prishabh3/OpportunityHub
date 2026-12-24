@@ -10,6 +10,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { authEnabled } from "@/lib/env";
 
 const features = [
   {
@@ -27,28 +28,34 @@ const features = [
   {
     icon: FileSearch,
     title: "Matched to your profile",
+    requiresAuth: true,
     description:
       "Add your skills and preferences and every opportunity gets a match score — so the most relevant ones rise to the top of your dashboard.",
   },
   {
     icon: Bell,
     title: "Deadline reminders",
+    requiresAuth: true,
     description:
       "Bookmark anything and get an in-app reminder as its deadline approaches, so nothing slips by unnoticed.",
   },
   {
     icon: Bookmark,
     title: "Save what matters",
+    requiresAuth: true,
     description:
       "One click to bookmark an opportunity from any list, and find everything you've saved in one place.",
   },
   {
     icon: Calendar,
     title: "Your dashboard",
+    requiresAuth: true,
     description:
       "A personalized home that surfaces opportunities recommended for you, with quick access to your bookmarks and profile.",
   },
 ];
+
+const visibleFeatures = features.filter((f) => authEnabled || !f.requiresAuth);
 
 export function FeatureGrid() {
   return (
@@ -60,12 +67,12 @@ export function FeatureGrid() {
           </h2>
           <p className="mt-4 text-muted-foreground">
             The hard part isn&apos;t showing listings — it&apos;s keeping them fresh,
-            deduplicated, and relevant to you.
+            deduplicated, and relevant.
           </p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature, i) => (
+          {visibleFeatures.map((feature, i) => (
             <motion.div
               key={feature.title}
               initial={{ opacity: 0, y: 12 }}

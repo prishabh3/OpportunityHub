@@ -5,6 +5,7 @@ import { Bookmark, BookmarkCheck } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { authEnabled } from "@/lib/env";
 import { useBookmarkIds, useToggleBookmark } from "@/features/bookmarks/use-bookmarks";
 
 interface BookmarkButtonProps {
@@ -32,6 +33,8 @@ export function BookmarkButton({
     }
     toggle.mutate({ id: opportunityId, bookmarked });
   }
+
+  if (!authEnabled) return null;
 
   const Icon = bookmarked ? BookmarkCheck : Bookmark;
 

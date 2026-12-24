@@ -4,7 +4,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { OpportunityList } from "@/features/opportunities/components/opportunity-list";
 import type { OpportunityCategory } from "@/features/opportunities/api";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/current-user";
 
 export const metadata: Metadata = { title: "Opportunities — OpportunityHub" };
 
@@ -35,10 +35,7 @@ export default async function OpportunitiesPage({
         subtitle: "Hackathons, internships, jobs, research programs, and competitions.",
       };
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   return (
     <>

@@ -10,7 +10,7 @@ from starlette.types import ASGIApp
 
 from app.core.cache import get_redis
 from app.core.client_ip import get_client_ip
-from app.core.config import Settings
+from app.core.config import Settings, get_settings
 from app.core.exceptions import RateLimitedError, problem_response
 from app.core.logging import get_logger
 from app.core.security import extract_bearer_token, get_jwt_verifier
@@ -29,7 +29,7 @@ def resolve_identity(request: Request) -> str:
     middleware and the per-route limiter so both bucket the same caller
     consistently (a logged-in abuser can't dodge limits by their IP rotating)."""
     authorization = request.headers.get("authorization")
-    if authorization:
+    if authorization and get_settings().auth_enabled:
         try:
             user = get_jwt_verifier().verify(extract_bearer_token(authorization))
             return f"user:{user.id}"
@@ -183,7 +183,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
 
     async def _identify(self, request: Request) -> tuple[str, int]:
         authorization = request.headers.get("authorization")
-        if authorization:
+        if authorization and get_settings().auth_enabled:
             try:
                 token = extract_bearer_token(authorization)
                 user = get_jwt_verifier().verify(token)

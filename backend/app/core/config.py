@@ -91,6 +91,8 @@ class Settings(BaseSettings):
     ingest_token: str | None = Field(default=None)
 
     # Supabase Auth
+    # When false, the account and admin routes are not registered at all.
+    auth_enabled: bool = Field(default=False)
     supabase_url: AnyHttpUrl = Field(default="https://placeholder.supabase.co")  # type: ignore[assignment]
     supabase_jwt_audience: str = Field(default="authenticated")
 

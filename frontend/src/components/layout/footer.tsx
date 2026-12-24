@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { authEnabled } from "@/lib/env";
 
 export function Footer() {
   return (
@@ -12,9 +13,11 @@ export function Footer() {
           <Link href="/opportunities?category=jobs" className="hover:text-foreground">
             Jobs
           </Link>
-          <Link href="/sign-in" className="hover:text-foreground">
-            Sign in
-          </Link>
+          {authEnabled && (
+            <Link href="/sign-in" className="hover:text-foreground">
+              Sign in
+            </Link>
+          )}
         </div>
       </div>
     </footer>

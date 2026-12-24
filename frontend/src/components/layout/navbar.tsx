@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { UserMenu } from "@/features/auth/components/user-menu";
 import { NotificationBell } from "@/features/notifications/components/notification-bell";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/current-user";
+import { authEnabled } from "@/lib/env";
 
 const links = [
   { href: "/opportunities?category=hackathons", label: "Hackathons" },
@@ -14,10 +15,7 @@ const links = [
 ];
 
 export async function Navbar() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md">
@@ -48,7 +46,7 @@ export async function Navbar() {
             <SearchIcon className="size-5" />
           </Link>
           <ThemeToggle />
-          {user ? (
+          {!authEnabled ? null : user ? (
             <>
               <NotificationBell />
               <UserMenu
